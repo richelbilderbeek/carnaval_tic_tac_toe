@@ -8,5 +8,5 @@ and one of
 
 - [Building](build.md)
 - [Manual](manual.md)
-- [Play it](play.md)
+- [Play it](play.md), also at [itch.io](https://richelbilderbeek.itch.io/carnaval-tic-tac-toe)
 - [YouTube video](https://youtu.be/wOc8YE24DHw)
