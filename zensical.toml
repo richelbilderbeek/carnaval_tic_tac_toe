@@ -13,7 +13,8 @@ nav = [
   { "Start" = "README.md"},
   "build.md",
   "manual.md",
-  "play.md"
+  "play.md",
+  { "Devlog" = "devlog.md" },
 ]
 
 [project.theme]
