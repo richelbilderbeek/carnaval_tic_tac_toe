@@ -1,0 +1,20 @@
+Source: carnaval-tic-tac-toe
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev, qt6-multimedia-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/carnaval_tic_tac_toe/
+Vcs-Git: https://github.com/richelbilderbeek/carnaval_tic_tac_toe.git
+Vcs-Browser: https://github.com/richelbilderbeek/carnaval_tic_tac_toe
+Rules-Requires-Root: no
+
+Package: carnaval-tic-tac-toe
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: carnaval-friendly version of tic-tac-toe
+ A game for two players, who both have the same symbol:
+ as during carnaval, you have to remember which beer is yours.
+ .
+ The players have to decide who won.

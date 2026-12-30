@@ -1,0 +1,106 @@
+/* The theme of the website matches the theme of the game:
+   the grey board with its black lines, and the beer of the game */
+
+:root {
+  --md-primary-fg-color: #efefef;
+  --md-primary-fg-color--light: #fff;
+  --md-primary-fg-color--dark: #ddd;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: #000000b3;
+  --md-accent-fg-color: #b3121f;
+}
+
+.md-header {
+  background: #efefef;
+  color: #000;
+  border-bottom: 0.1rem solid #000;
+}
+
+.md-footer,
+.md-footer-meta {
+  background: #efefef;
+  color: #000;
+}
+
+.md-footer {
+  border-top: 0.1rem solid #000;
+}
+
+.md-footer__link,
+.md-footer__direction,
+.md-footer-meta.md-typeset a,
+.md-copyright,
+.md-copyright a,
+.md-copyright__highlight {
+  color: #000 !important;
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__link:is(:focus, :hover),
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #b3121f;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button):hover {
+  color: #000;
+}
+
+/* The page title has two beers. Point at it to get three in a row */
+.md-typeset h1 {
+  position: relative;
+  color: #222;
+  min-height: 3.2rem;
+  padding: 0.8rem 0 0 5.2rem;
+}
+
+.md-typeset h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3rem;
+  height: 3.2rem;
+  background: url("../beer.png") repeat-x left / 1.5rem 3.2rem;
+}
+
+.md-typeset h1:hover::before {
+  width: 4.5rem;
+}
+
+.md-typeset h2 {
+  border-bottom: 0.1rem solid #000;
+}
+
+/* Lists have beers as bullets */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 0.05em;
+  width: 0.5rem;
+  height: 1.4em;
+  background: url("../beer.png") no-repeat center / contain;
+}
+
+/* Tables have the lines of the board */
+.md-typeset table:not([class]) {
+  border: 0;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #efefef;
+  color: #000;
+}
+
+.md-typeset table:not([class]) :is(th, td):not(:last-child) {
+  border-right: 0.05rem solid #000;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 0.05rem solid #000;
+}

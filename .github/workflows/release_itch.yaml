@@ -1,7 +1,7 @@
 # Upload the version of Carnaval Tic-Tac-Toe that is playable in a web browser
 # to https://richelbilderbeek.itch.io/carnaval-tic-tac-toe
 #
-# The web version is built by the 'Build' workflow:
+# The web version is built by the 'Build game' workflow:
 # this workflow uploads it after that workflow succeeds on the main branch.
 #
 # Needs the repository secret BUTLER_API_KEY,
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Build
+      - Build game
     branches:
       - main
     types:
@@ -41,9 +41,9 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           if [ -z "$RUN_ID" ]; then
-            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -w build.yml -b main -s success -L 1 --json databaseId --jq '.[0].databaseId')
+            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -w build_game.yaml -b main -s success -L 1 --json databaseId --jq '.[0].databaseId')
           fi
-          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n carnaval_tic_tac_toe-webassembly -D itch_build
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n carnaval_tic_tac_toe_wasm -D itch_build
           cp itch_build/carnaval_tic_tac_toe.html itch_build/index.html
           ls itch_build
       - name: Install butler

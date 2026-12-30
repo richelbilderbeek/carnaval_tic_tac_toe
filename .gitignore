@@ -41,3 +41,11 @@ site/
 docs/game/
 build/
 itch_build
+/docs/carnaval_tic_tac_toe.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/carnaval-tic-tac-toe/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Carnaval Tic-Tac-Toe
+GenericName=Tic-tac-toe, the way it is played during carnaval
+Comment=A carnaval-friendly version of tic-tac-toe
+Exec=/usr/games/carnaval_tic_tac_toe
+Icon=carnaval-tic-tac-toe
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=carnaval;beer;tic-tac-toe;

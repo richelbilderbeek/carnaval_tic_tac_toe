@@ -78,3 +78,6 @@ yml
 Ångström
 Devlog
 devlog
+GPL
+GoatCounter
+richelbilderbeek

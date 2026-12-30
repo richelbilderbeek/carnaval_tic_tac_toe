@@ -6,7 +6,8 @@
 
 QT       += core gui
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+lessThan(QT_MAJOR_VERSION, 6): error("Carnaval Tic-Tac-Toe needs Qt 6")
+QT += widgets
 
 TARGET = carnaval_tic_tac_toe
 TEMPLATE = app

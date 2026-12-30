@@ -4,7 +4,7 @@
 
 game_dialog::game_dialog(QWidget *parent) :
   QDialog(parent),
-  ui(new Ui::game_dialog)
+  ui(std::make_unique<Ui::game_dialog>())
 {
   ui->setupUi(this);
 
@@ -19,10 +19,8 @@ game_dialog::game_dialog(QWidget *parent) :
   ui->beer_tr->setVisible(false);
 }
 
-game_dialog::~game_dialog()
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+game_dialog::~game_dialog() = default;
 
 void game_dialog::mousePressEvent(QMouseEvent *event)
 {

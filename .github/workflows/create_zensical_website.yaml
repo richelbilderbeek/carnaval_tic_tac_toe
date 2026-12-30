@@ -8,29 +8,30 @@ on:
     branches:
       - main
     paths:
+      - .github/workflows/build_game.yaml
       - .github/workflows/create_zensical_website.yaml
-      - 'docs/**'
-      - zensical.toml
-      # The game
       - '*.cpp'
       - '*.h'
       - '*.png'
       - '*.pro'
       - '*.qrc'
       - '*.ui'
+      - '*.svg'
+      - 'debian/**'
+      - 'docs/**'
+      - zensical.toml
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Keep these the same as in build.yml
-env:
-  QT_VERSION: 6.11.3
-  EMSCRIPTEN_VERSION: 4.0.7
-
 jobs:
+  build_game:
+    uses: ./.github/workflows/build_game.yaml
+
   create_zensical_website:
+    needs: build_game
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -38,29 +39,22 @@ jobs:
     steps:
       - uses: actions/configure-pages@v5
       - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: carnaval_tic_tac_toe_wasm
+          path: docs/game
+      - uses: actions/download-artifact@v4
+        with:
+          name: carnaval_tic_tac_toe_windows
+          path: carnaval_tic_tac_toe_windows
+      - run: zip -r docs/carnaval_tic_tac_toe_windows.zip carnaval_tic_tac_toe_windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: carnaval_tic_tac_toe_debian
+          path: docs
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - name: Install Qt
-        # WebAssembly Qt also needs a desktop Qt for its host tools
-        run: |
-          pip install aqtinstall
-          aqt install-qt linux desktop "$QT_VERSION" linux_gcc_64 -O "$HOME/qt"
-          aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread -O "$HOME/qt"
-      - uses: mymindstorm/setup-emsdk@v14
-        with:
-          version: ${{ env.EMSCRIPTEN_VERSION }}
-      - name: Build the game
-        run: |
-          mkdir build
-          cd build
-          "$HOME/qt/$QT_VERSION/wasm_singlethread/bin/qmake" ../carnaval_tic_tac_toe.pro
-          make -j4
-      - name: Add the game to the website
-        run: |
-          mkdir docs/game
-          cp build/*.html build/*.js build/*.wasm docs/game/
-          cp build/*.svg docs/game/ || true
       - run: pip install zensical
       - run: zensical build --clean --strict
       - uses: actions/upload-pages-artifact@v4
